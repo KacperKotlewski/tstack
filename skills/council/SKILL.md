@@ -10,26 +10,40 @@ checks (skip fixes to code being replaced).
 
 Run three read-only delegates in parallel (one flagship model from each of
 three different providers at high reasoning effort, such as Claude Opus, GPT
-Sol, and Gemini Pro, or whichever models the user names).
+Sol, and Gemini Pro). If the user's instructions name council members or their
+effort, use exactly those. If a member is unavailable (provider down, usage
+limit reached), report it and run with the rest; never substitute another
+model. Follow the user's rules on which providers may see repository content.
+
+Give each delegate the request, the relevant context, and the exact base and
+diff to review. Tell delegates to wait for their own work to finish and never
+poll in a loop.
 
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
-them to flag low-value or redundant tests and not deduct points for missing
+them to flag low-value tests added in this change (never pre-existing tests
+unless the behavior they cover is removed) and not deduct points for missing
 permanent tests on narrow fixes or UI polish when proof is provided.
 
 ## Running rounds
 
+- A round is one full review pass by every delegate. A review after fixes
+  starts a new round.
 - Verify each delegate's findings against the code as results arrive, but do
   not edit files until all delegates finish the round.
 - Fix real bugs and run fresh rounds until every delegate hits `N/10` (or is
   satisfied).
+- Stop after 3 rounds unless the user extends the limit. Reaching the limit is
+  not approval: report the open disagreements and let the user decide.
 - Fight scope creep: never add tests or helpers just to chase nits or higher
   scores. If the PR size starts to grow meaningfully from review changes, stop
   immediately and check with the user.
 
 ## Reporting
 
-Report all results in the thread. If a PR is open, edit the PR description (do
-not post a comment) to place this table before the final attribution line:
+Report all results in the thread: useful findings, disagreements, what you
+fixed or declined and why, and token usage per delegate per round when the
+harness exposes it. If a PR is open, edit the PR description (do not post a
+comment) to place this table before the final attribution line:
 
 ```markdown
 ## Council review
