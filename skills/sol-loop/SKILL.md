@@ -14,20 +14,22 @@ immediately.
 ## Reviewer
 
 Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or a native Sol subagent outside T3), unless the user names another
-model or effort. Use high effort at most unless the user asks for more. One
-reviewer at a time; it must not start subagents. If the reviewer is
-unavailable (provider down, usage limit reached), report the blocker; never
-substitute another model. Do not edit scoped files while a review runs. Wait
-for the completion notice; never poll. A timeout, error, or empty reply is not
-approval.
+T3 Code, or a native Sol subagent outside T3), unless the user or their
+instructions name another model, effort, or fallback. Use high effort at most
+unless they ask for more. One reviewer at a time; it must not start subagents.
+If the reviewer is unavailable (provider down, usage limit reached) and no
+fallback is named, report the blocker; never substitute another model. Do not
+edit scoped files while a review runs. Wait for the completion notice; never
+poll. A timeout, error, or empty reply is not approval: cancel the reviewer,
+confirm it stopped, then restart the round with the ledger.
 
 ## Budget
 
 - Up to 3 rounds (up to 5 for security, auth, permissions, data loss, or
   concurrency, or if the user asks).
-- Stop early if a round only has nits, or if your edits are only docs,
-  comments, formatting, or deleting redundant tests added in this change.
+- Stop early if a round returns `APPROVE` with only nits, or if your edits
+  since the last `APPROVE` are only docs, comments, formatting, or deleting
+  redundant tests added in this change.
 
 ## 1. Scope
 
@@ -54,6 +56,7 @@ Flag unneeded code, guards, or low-value tests added in this diff (say whether t
 Do not ask for tests on rare edge cases, UI polish, or nits. Only ask for a test if you name the realistic regression and why existing checks miss it.
 
 Severity: blocker (intent is broken), should (real bug callers will hit), nit (everything else).
+Return APPROVE when only nits remain.
 Reply format:
 VERDICT: APPROVE or CHANGES
 S1 [blocker|should|nit] <file>:<line> <issue>. Fix: <suggestion>
@@ -76,14 +79,16 @@ from review changes, stop immediately and check with the user before doing more.
 
 ## 4. Follow-up rounds
 
-Run another round only if a blocker or `should` is still open, or if behavior
-code changed after the last review.
+Run another round only if a blocker or `should` is still open, behavior code
+changed after the last review, or there is no `APPROVE` on the current
+behavior diff.
 
 Send a fresh review task with the original brief, a short ledger (each ID with
-`fixed`, `disagree`, or `declined` and its evidence), and the diff since the
-last round. Do not fork or continue the reviewer with its full history; the
-brief and ledger are its context. Ask the reviewer to check only open findings and changed code, and mark
-each old ID as `resolved` or `still open: <reason>`.
+its severity, a one-line summary, `fixed`, `disagree`, or `declined`, and the
+evidence), and the diff since the last round. Do not fork or continue the
+reviewer with its full history; the brief and ledger are its context. Ask the
+reviewer to check only open findings and changed code, and mark each old ID as
+`resolved` or `still open: <reason>`.
 
 ## 5. Finish
 
@@ -99,6 +104,6 @@ a PR, add above the model blurb:
 
 `Reviewed with sol-loop: <N> rounds with <model display name>. Verdict: approved.`
 
-Summarize: rounds, model and effort used, diff size before/after, what changed,
+Summarize: rounds, model and effort used (effort only if exposed), diff size before/after, what changed,
 declined findings, token usage if the harness exposes it (else say so), and
 whether you pushed.
