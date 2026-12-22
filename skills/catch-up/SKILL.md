@@ -12,12 +12,11 @@ A "catch up" request authorizes rebasing this thread's own branch with
 `--force-with-lease`. Closing PRs/issues, posting comments, deleting
 resources, and settling need one confirmation (see DROP), unless the user's
 request already said to drop the work. Never merge or close a teammate's PR.
-Use `leaving-pr-comments` for every GitHub comment. Write the summary in the
-language the user writes in.
+Use `leaving-pr-comments` for every GitHub comment.
 
-If the thread has no branch or PR (research, planning, ops work), skip the Git
-steps: check whether its goal is still open, then DROP or CONTINUE with the
-same summary.
+If the thread has neither a task branch nor a PR (research, planning, ops
+work), check whether its goal is still open, then run DROP or CONTINUE,
+skipping the Git and PR steps.
 
 ## 1. Check if the work is still needed
 
@@ -36,9 +35,11 @@ work is still needed or when dropping is a borderline call.
 
 ## 2A. DROP — confirm, close, notify, clean up, record, settle
 
-0. **Confirm:** List what you will close, comment on, and delete, with the
-   evidence for dropping, and ask the user once with the question tool. On
-   "no" or no answer, switch to CONTINUE's summary and change nothing.
+0. **Confirm:** Skip this if the user already asked to drop the work.
+   Otherwise list everything steps 1-5 will do, with the evidence for
+   dropping, unwatch the PR if watching, and ask the user once with the
+   question tool. On "no" or no answer, switch to CONTINUE's summary and
+   change nothing.
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
    with a one-line reason. If closing in favor of a teammate's *open* PR, leave
    the shared bug/feature issue open for their PR to close.
@@ -51,9 +52,8 @@ work is still needed or when dropping is a borderline call.
    name) — never by port, process name, or pattern. Leave shared data,
    unhandled items, and user-owned dirty worktree files untouched and note
    them. In T3 Code, call `unwatch_pull_request` if watching.
-4. **Record:** If the project keeps handoff or decision notes (for example
-   `HANDOFF.md`), append three lines: what the work was, why it was dropped,
-   and links. Nothing should live only in a settled thread.
+4. **Record:** Only if the user's or project's instructions say where to
+   record dropped work, do it there as they describe.
 5. **Settle:** If every close and comment succeeded, call `t3_thread_organize`
    with `settle` as your last tool call when in T3 Code, then post a brief
    receipt. On any failure, report the blocker and leave the thread unsettled.
@@ -72,7 +72,7 @@ work is still needed or when dropping is a borderline call.
      `--force-with-lease` against the pre-rebase head SHA.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
-2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
+2. **ELI5:** Leave the thread unsettled and summarize in plain language, in the language the user writes in, so the
    user can scan it in 15 seconds (no commit logs or diff play-by-play):
    - **What this is:** one sentence on the problem and why it still matters.
    - **Where it's at:** PR/issue link, what's built, rebase/rework status, and
