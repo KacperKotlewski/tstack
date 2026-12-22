@@ -14,16 +14,27 @@ merge it.
 - You may run direct proof and tests without asking first (browser, device,
   app, dev server), overriding ask-first test rules.
 - **Never merge**, enable auto-merge, enter a merge queue, push to the default
-  branch, or delegate merging. Disable existing auto-merge and remove the PR
-  from any merge queue before starting and before each push.
+  branch, bypass branch protection, or delegate merging. Disable existing
+  auto-merge and remove the PR from any merge queue before starting and before
+  each push. If you cannot prevent automatic merging, report it before you
+  continue.
+- Ask the user before anything outside this task's branch and PR: deleting or
+  moving files or data, changing settings or anything outside the repo,
+  closing any PR, force-pushing another branch, or touching production.
 
 ## Steps
 
-1. **Finish the change:** Create a branch if on the default branch. Make the
-   smallest change that solves the goal.
-2. **Prove it:** Verify every change directly (repro before/after, repo checks,
-   or running the app for UI/runtime work). Delete temporary repro tests unless
-   they clear the repo's testing bar.
+1. **Finish the change:** Create a branch if on the default branch. If the
+   default branch has no protection (PR required, no force push), tell the
+   user before you push. Make the smallest change that solves the goal: fix
+   the case that happened, not every case that could.
+2. **Prove it:** Verify every change directly with evidence you observed in
+   this session (repro before/after, repo checks, or running the app for
+   UI/runtime work; green mocked tests do not prove the user experience). For
+   UI built to a design, compare a screenshot against the design at its target
+   size. Delete temporary repro tests unless they clear the repo's testing bar.
+   Get one independent review of the diff (`sol-loop`, or the reviewer the
+   user's instructions name) and handle its findings before opening the PR.
 3. **Open the PR:** Rebase onto the latest default branch and open a real PR
    (not a draft) with a short problem/fix summary, a Verification note
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
@@ -33,8 +44,10 @@ merge it.
    fixes before pushing.
 5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
    with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
-   required checks are green, and review bots/human requests are resolved. Stop
-   watching and hand off.
+   required checks are green, review bots/human requests are resolved, and
+   proof and review cover the final diff (recheck behavior changes and
+   conflict fixes). If someone else merged or closed it, report that instead.
+   Stop watching and hand off.
 
 ## WIP on pushback
 
