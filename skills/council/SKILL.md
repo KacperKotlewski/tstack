@@ -29,12 +29,13 @@ permanent tests on narrow fixes or UI polish when proof is provided.
 
 - A round is one full review pass by every delegate. A review after fixes
   starts a new round. A delegate that errors, times out, or replies empty is
-  reported, marked `no score`, and dropped from that round; it never counts
-  as approval.
+  cancelled (confirm it stopped), reported, marked `no score`, and dropped
+  from that round; it never counts as approval. If a round produces no usable
+  review, stop and report.
 - Verify each delegate's findings against the code as results arrive, but do
   not edit files until all delegates finish the round.
-- Fix real bugs and run fresh rounds until every delegate hits `N/10` (or is
-  satisfied).
+- Fix real bugs and run fresh rounds until every delegate that replied hits
+  `N/10` (or is satisfied).
 - Stop after 3 rounds unless the user extends the limit. Reaching the limit is
   not approval: report the open disagreements and let the user decide.
 - Fight scope creep: never add tests or helpers just to chase nits or higher
