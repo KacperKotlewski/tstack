@@ -30,9 +30,9 @@ branch:
   PR)?
 - Is it still significant enough to deserve the user's attention?
 
-Choose **DROP** only when the evidence is clear or the user already asked to
-drop the work. Choose **CONTINUE** when the work is still needed or when
-dropping is a borderline call.
+If the user already asked to drop the work, choose **DROP**. Otherwise choose
+**DROP** only when the evidence is clear, and **CONTINUE** when the work is
+still needed or when dropping is a borderline call.
 
 ## 2A. DROP — confirm, close, notify, clean up, record, settle
 
