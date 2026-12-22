@@ -36,7 +36,10 @@ GOOD
 Include a brief Verification section stating how you proved the change (repro
 command output, temporary test run before cleanup, scenario run, or
 before/after captures). When no permanent test cleared the repo's bar, write
-`Tests kept: none` and show the proof instead.
+`Tests kept: none` and show the proof instead. The bar is whatever the repo's
+and the user's instructions say (CLAUDE.md, AGENTS.md, rules files). If they
+require tests for new public functions, those tests stay, so `none` is not an
+option for that change.
 
 End the description with the model name and harness that made the changes, for
 example `Created with <model> in <harness>.` Include subagent models that wrote
