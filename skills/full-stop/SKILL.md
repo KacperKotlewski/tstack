@@ -74,4 +74,5 @@ is open, unmerged, and whether it is draft/WIP. If blocked (cannot prove,
 review unavailable or not approved, ambiguous goal, obsolete PR, or
 out-of-scope action), stop watching and ask the user with the question tool
 (recommendation first). If no question tool exists or it returns no answer,
-leave the PR open and unmerged and start your final message with the question.
+leave any existing PR open and unmerged (do not file a new one) and start your
+final message with the question.
