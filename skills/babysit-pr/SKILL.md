@@ -16,10 +16,11 @@ Never write your own polling or `sleep` loop. Use one watcher per PR:
   from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
   input or another `pr-wait` already watches this PR; never start a second).
   Use `--until green` when the repo has no Greptile or Macroscope; `ready`
-  waits for one of them. It follows pushes on its own. Once it has exited,
-  start it again only after you fix what an exit 1 reported and monitoring is
-  still needed (not after the PR closed or only answered human threads
-  remain).
+  waits for one of them. It follows pushes on its own while running. Once it
+  has exited, start it again only if monitoring is still needed: after you
+  handle what an exit 1 reported, after you push again (fix or rebase), or
+  after an `any-change` event. Do not restart it after the PR merged or
+  closed, or when only answered human threads remain.
 
 Only the thread that owns the PR watches it; delegated children never do.
 Never run both watchers on the same PR; all watchers on an account share one
