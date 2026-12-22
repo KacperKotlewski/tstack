@@ -21,7 +21,8 @@ If the reviewer is unavailable (provider down, usage limit reached) and no
 fallback is named, report the blocker; never substitute another model. Do not
 edit scoped files while a review runs. Wait for the completion notice; never
 poll. A timeout, error, or empty reply is not approval: cancel the reviewer,
-confirm it stopped, then restart the round with the ledger.
+confirm it stopped, and restart the round once (with the ledger, if any). If
+it fails again, treat the reviewer as unavailable.
 
 ## Budget
 
@@ -104,6 +105,6 @@ a PR, add above the model blurb:
 
 `Reviewed with sol-loop: <N> rounds with <model display name>. Verdict: approved.`
 
-Summarize: rounds, model and effort used (effort only if exposed), diff size before/after, what changed,
-declined findings, token usage if the harness exposes it (else say so), and
-whether you pushed.
+Summarize: rounds, model and effort used (effort only if exposed), diff size
+before/after, what changed, declined findings, token usage if the harness
+exposes it (else say so), and whether you pushed.
