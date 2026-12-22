@@ -8,10 +8,15 @@ description: Trigger this if the user says 'catch up' or 'catch me up'.
 Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
-A "catch up" request authorizes closing this thread's own PRs/issues, posting
-the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
-task-started resources, and settling on Drop. Never merge or close a teammate's
-PR. Use `leaving-pr-comments` for every GitHub comment.
+A "catch up" request authorizes rebasing this thread's own branch with
+`--force-with-lease`. Closing PRs/issues, posting comments, deleting
+resources, and settling need one confirmation (see DROP), unless the user's
+request already said to drop the work. Never merge or close a teammate's PR.
+Use `leaving-pr-comments` for every GitHub comment.
+
+If the thread has neither a task branch nor a PR (research, planning, ops
+work), check whether its goal is still open, then run DROP or CONTINUE,
+skipping the Git and PR steps.
 
 ## 1. Check if the work is still needed
 
@@ -25,11 +30,17 @@ branch:
   PR)?
 - Is it still significant enough to deserve the user's attention?
 
-Choose **DROP** only when the evidence is clear. Choose **CONTINUE** when the
-work is still needed or when dropping is a borderline call.
+If the user already asked to drop the work, choose **DROP**. Otherwise choose
+**DROP** only when the evidence is clear, and **CONTINUE** when the work is
+still needed or when dropping is a borderline call.
 
-## 2A. DROP — close, notify, clean up, settle
+## 2A. DROP — confirm, close, notify, clean up, record, settle
 
+0. **Confirm:** Skip this if the user already asked to drop the work.
+   Otherwise list everything steps 1-5 will do, with the evidence for
+   dropping, unwatch the PR if watching, and ask the user once with the
+   question tool. On "no" or no answer, watch the PR again if it was watched,
+   make no further changes, and give CONTINUE's summary.
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
    with a one-line reason. If closing in favor of a teammate's *open* PR, leave
    the shared bug/feature issue open for their PR to close.
@@ -42,7 +53,9 @@ work is still needed or when dropping is a borderline call.
    name) — never by port, process name, or pattern. Leave shared data,
    unhandled items, and user-owned dirty worktree files untouched and note
    them. In T3 Code, call `unwatch_pull_request` if watching.
-4. **Settle:** If every close and comment succeeded, call `t3_thread_organize`
+4. **Record:** Only if the user's or project's instructions say where to
+   record dropped work, do it there as they describe.
+5. **Settle:** If every close and comment succeeded, call `t3_thread_organize`
    with `settle` as your last tool call when in T3 Code, then post a brief
    receipt. On any failure, report the blocker and leave the thread unsettled.
 
@@ -60,8 +73,9 @@ work is still needed or when dropping is a borderline call.
      `--force-with-lease` against the pre-rebase head SHA.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
-2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
-   user can scan it in 15 seconds (no commit logs or diff play-by-play):
+2. **ELI5:** Leave the thread unsettled and summarize in plain language, in
+   the language the user writes in, so the user can scan it in 15 seconds (no
+   commit logs or diff play-by-play):
    - **What this is:** one sentence on the problem and why it still matters.
    - **Where it's at:** PR/issue link, what's built, rebase/rework status, and
      live CI/review state.
