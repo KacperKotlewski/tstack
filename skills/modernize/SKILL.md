@@ -30,17 +30,18 @@ base branch since divergence for conceptual conflicts:
 - Was the touched code deleted, moved, or intentionally simplified?
 - Would landing this restore old behavior or create two ways to do the same
   thing?
-- Is the benefit still worth the maintenance cost? Age alone is not evidence,
-  and sunk effort is not a reason to keep a PR alive.
+- Is the benefit still worth the maintenance cost? Age alone is not a reason
+  to close, and sunk effort is not a reason to keep a PR alive.
 
 ## Choose a disposition before pushing
 
 - **MODERNIZE:** Goal and shape still fit. Rebase onto fetched base, resolve
   conflicts to preserve intent and newer invariants (reassess if a conflict
   reveals an architecture clash), inspect `git range-diff` and final diff to
-  confirm no intended behavior disappeared and no already-landed behavior came
-  back, run focused checks (separating real failures from pre-existing or
-  infrastructure ones), and push with `--force-with-lease`.
+  confirm no intended behavior disappeared and no base-branch change was
+  reverted, run focused checks (separating real failures from pre-existing or
+  infrastructure ones; stop before pushing on failures this PR introduces),
+  and push with `--force-with-lease`.
 - **REWORK:** Goal still holds, but a mechanical rebase keeps the wrong design.
   Explain the smallest rewrite and stop before pushing unless rework was asked.
 - **CLOSE:** Superseded, obsolete, or not worth the cost. Cite concrete
