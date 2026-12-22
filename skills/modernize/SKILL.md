@@ -14,9 +14,10 @@ still belongs.
 
 - Use a disposable worktree if the active checkout is dirty or in use.
 - Modernizing authorizes rebasing and updating the PR branch with
-  `--force-with-lease` against the pre-rebase head SHA only. Never merge,
-  close, retarget, or post unasked PR comments (`leaving-pr-comments` if
-  asked).
+  `--force-with-lease` against the pre-rebase head SHA only. If the lease
+  fails, fetch and reassess instead of overwriting. Never merge, close,
+  retarget, expand scope, or post unasked PR comments (`leaving-pr-comments`
+  if asked).
 
 ## Check intent and drift
 
@@ -29,13 +30,18 @@ base branch since divergence for conceptual conflicts:
 - Was the touched code deleted, moved, or intentionally simplified?
 - Would landing this restore old behavior or create two ways to do the same
   thing?
+- Is the benefit still worth the maintenance cost? Age alone is not a reason
+  to close, and sunk effort is not a reason to keep a PR alive.
 
 ## Choose a disposition before pushing
 
 - **MODERNIZE:** Goal and shape still fit. Rebase onto fetched base, resolve
   conflicts to preserve intent and newer invariants (reassess if a conflict
-  reveals an architecture clash), inspect `git range-diff` and final diff, run
-  focused checks, and push with `--force-with-lease`.
+  reveals an architecture clash), inspect `git range-diff` and final diff to
+  confirm no intended behavior disappeared and no base-branch change was
+  reverted, run focused checks (separating real failures from pre-existing or
+  infrastructure ones; stop before pushing on failures this PR introduces),
+  and push with `--force-with-lease`.
 - **REWORK:** Goal still holds, but a mechanical rebase keeps the wrong design.
   Explain the smallest rewrite and stop before pushing unless rework was asked.
 - **CLOSE:** Superseded, obsolete, or not worth the cost. Cite concrete
@@ -45,4 +51,5 @@ base branch since divergence for conceptual conflicts:
 
 Lead with `MODERNIZE`, `REWORK`, or `CLOSE` and the reason. Include clickable
 PR link, meaningful base-branch changes or conceptual conflicts, rebase/push
-and check results, and the remaining decision or unverified gaps.
+and check results, and the remaining decision or unverified gaps. Keep
+observed facts separate from your judgment.
