@@ -8,10 +8,16 @@ description: Trigger this if the user says 'catch up' or 'catch me up'.
 Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
-A "catch up" request authorizes closing this thread's own PRs/issues, posting
-the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
-task-started resources, and settling on Drop. Never merge or close a teammate's
-PR. Use `leaving-pr-comments` for every GitHub comment.
+A "catch up" request authorizes rebasing this thread's own branch with
+`--force-with-lease`. Closing PRs/issues, posting comments, deleting
+resources, and settling need one confirmation (see DROP), unless the user's
+request already said to drop the work. Never merge or close a teammate's PR.
+Use `leaving-pr-comments` for every GitHub comment. Write the summary in the
+language the user writes in.
+
+If the thread has no branch or PR (research, planning, ops work), skip the Git
+steps: check whether its goal is still open, then DROP or CONTINUE with the
+same summary.
 
 ## 1. Check if the work is still needed
 
@@ -28,8 +34,11 @@ branch:
 Choose **DROP** only when the evidence is clear. Choose **CONTINUE** when the
 work is still needed or when dropping is a borderline call.
 
-## 2A. DROP — close, notify, clean up, settle
+## 2A. DROP — confirm, close, notify, clean up, record, settle
 
+0. **Confirm:** List what you will close, comment on, and delete, with the
+   evidence for dropping, and ask the user once with the question tool. On
+   "no" or no answer, switch to CONTINUE's summary and change nothing.
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
    with a one-line reason. If closing in favor of a teammate's *open* PR, leave
    the shared bug/feature issue open for their PR to close.
@@ -42,7 +51,10 @@ work is still needed or when dropping is a borderline call.
    name) — never by port, process name, or pattern. Leave shared data,
    unhandled items, and user-owned dirty worktree files untouched and note
    them. In T3 Code, call `unwatch_pull_request` if watching.
-4. **Settle:** If every close and comment succeeded, call `t3_thread_organize`
+4. **Record:** If the project keeps handoff or decision notes (for example
+   `HANDOFF.md`), append three lines: what the work was, why it was dropped,
+   and links. Nothing should live only in a settled thread.
+5. **Settle:** If every close and comment succeeded, call `t3_thread_organize`
    with `settle` as your last tool call when in T3 Code, then post a brief
    receipt. On any failure, report the blocker and leave the thread unsettled.
 
