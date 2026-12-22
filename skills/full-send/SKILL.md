@@ -52,7 +52,9 @@ All true on the latest commit:
 - Required checks are green and gating review bots finished (advisory bots per
   `babysit-pr`); each finding is fixed or dismissed with a written reason.
   Ignore bot "needs human review" stamps if confident.
-- No human review still requests changes.
+- Every human request is addressed and answered, no human review still
+  requests changes, and no human thread is left open (if only answered ones
+  remain, that is a blocker: the reviewer decides).
 - Branch is up to date with the default branch and mergeable (`BEHIND` or
   `DIRTY` means rebase and re-verify).
 
@@ -65,5 +67,6 @@ change, changing settings or anything outside the repo, closing any PR,
 force-pushing another branch, touching production), stop watching the PR and
 use the harness question tool with the PR link, blocker, and options
 (recommendation first). If no question tool exists or it returns no answer,
-leave the PR open and unmerged and start your final message with the question.
+leave any existing PR open and unmerged (do not file a new one) and start your
+final message with the question.
 Decide everything else yourself and list those calls in the final report.
