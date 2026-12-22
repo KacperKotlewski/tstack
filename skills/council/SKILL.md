@@ -13,11 +13,12 @@ three different providers at high reasoning effort, such as Claude Opus, GPT
 Sol, and Gemini Pro). If the user's instructions name council members or their
 effort, use exactly those. If a member is unavailable (provider down, usage
 limit reached), report it and run with the rest; never substitute another
-model. Follow the user's rules on which providers may see repository content.
+model. If no member is available, stop and report the blocker. Follow the
+user's rules on which providers may see repository content.
 
-Give each delegate the request, the relevant context, and the exact base and
-diff to review. Tell delegates to wait for their own work to finish and never
-poll in a loop.
+Give each delegate the request and the relevant context (for code reviews, the
+exact base and diff). Tell delegates not to edit files or start subagents. Wait
+for their completion notices; never poll them in a loop.
 
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value tests added in this change (never pre-existing tests
@@ -27,7 +28,9 @@ permanent tests on narrow fixes or UI polish when proof is provided.
 ## Running rounds
 
 - A round is one full review pass by every delegate. A review after fixes
-  starts a new round.
+  starts a new round. A delegate that errors, times out, or replies empty is
+  reported, marked `no score`, and dropped from that round; it never counts
+  as approval.
 - Verify each delegate's findings against the code as results arrive, but do
   not edit files until all delegates finish the round.
 - Fix real bugs and run fresh rounds until every delegate hits `N/10` (or is
